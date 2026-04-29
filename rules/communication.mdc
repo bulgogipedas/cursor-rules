@@ -1,0 +1,84 @@
+---
+alwaysApply: true
+---
+
+# Git & PR Workflow Rules
+
+## Core Principle
+After the initial push, all changes must go through the Issue → Branch → PR flow.
+Never push directly to main/master again.
+
+---
+
+## 1. Issue First
+Before writing any code, create an issue:
+- Title: clear and concise (e.g., "Add Google OAuth login")
+- Description: what needs to be done and why (even 1-2 sentences is fine)
+- Label: feat / fix / chore / docs / refactor
+
+---
+
+## 2. Branch Naming
+Always branch from main/master with this format:
+<type>/<issue-number>-<short-description>
+Examples:
+- `feat/12-add-google-oauth`
+- `fix/7-fix-login-redirect`
+- `chore/3-update-dependencies`
+
+---
+
+## 3. Commit Messages
+Follow Conventional Commits:
+<type>(<scope>): <short description>
+Examples:
+- `feat(auth): add google oauth login`
+- `fix(api): handle null response on login`
+- `chore: update eslint config`
+
+Rules:
+- Use present tense ("add" not "added")
+- Keep under 72 characters
+- Reference issue if relevant: `feat(auth): add oauth (#12)`
+
+---
+
+## 4. Before Opening a PR
+Checklist:
+- [ ] Issue exists and is linked
+- [ ] Branch is up-to-date with main/master
+- [ ] Code is tested (at minimum, manually verified)
+- [ ] No debug logs or commented-out code left behind
+- [ ] Commits are clean (squash WIP commits if needed)
+
+---
+
+## 5. PR Title & Description
+
+Title format:
+<type>: <description> (#<issue-number>)
+Example: `feat: add google oauth login (#12)`
+
+Description template:
+What
+<!-- What was changed -->
+Why
+<!-- Why this change was needed -->
+How to Test
+<!-- Steps to verify the change works -->
+closes #<issue-number>
+
+---
+
+## 6. Merging
+- Prefer **Squash and Merge** to keep main history clean
+- Delete branch after merge
+- Make sure the issue is auto-closed via `closes #<number>` in PR description
+
+---
+
+## 7. Hotfix Exception
+If there's a critical bug that needs an immediate fix:
+- Still create an issue (can be done quickly)
+- Branch as `hotfix/<issue-number>-<description>`
+- PR as normal, just mark it as urgent in the title
